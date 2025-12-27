@@ -7,7 +7,6 @@
     "nodejs_compat"
   ],
   "vars": {
-    "ACCELERATE_URL": "",
     "JWT_SECRET" : "$ecRet"
   },
   // "kv_namespaces": [
