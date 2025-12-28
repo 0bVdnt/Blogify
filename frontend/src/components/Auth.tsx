@@ -5,8 +5,8 @@ import type { SignupInput } from '@0bvdnt/blog-common'
 import axios from 'axios';
 import { BACKEND_URL } from '../../config'
 
-type AuthType = { type: "signin" | "signup" };
-export const Auth = ({ type }: AuthType) => {
+type AuthProps = { type: "signin" | "signup" };
+export const Auth = ({ type }: AuthProps) => {
     const [postInputs, setPostInputs] = useState<SignupInput>({
         name: "",
         email: "",
@@ -18,8 +18,8 @@ export const Auth = ({ type }: AuthType) => {
             const response = await axios.post(`${BACKEND_URL}/api/v1/user/${type === 'signin' ? 'signin' : 'signup'}`, postInputs);
             const jwt = response.data.jwt;
             console.log(response)
-            localStorage.setItem("token", jwt);
-            navigate('/post');
+            localStorage.setItem("token", "Bearer " + jwt);
+            navigate('/posts');
         }
         catch(e) {
             alert(`Error ${e}`)

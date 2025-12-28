@@ -110,10 +110,20 @@ postRouter.get('/bulk', async (c) => {
         accelerateUrl: c.env.ACCELERATE_URL,
     }).$extends(withAccelerate());
 
-    const blogs = await prisma.post.findMany();
-
+    const posts = await prisma.post.findMany({
+        select: {
+            id: true,
+            title: true,
+            content: true,
+            author: {
+                select: {
+                    name: true
+                }
+            }
+        }
+    });
     return c.json({
-        blogs
+        posts
     })
 })
 
@@ -126,11 +136,21 @@ postRouter.get('/:id', async (c) => {
         const post = await prisma.post.findFirst({
             where: {
                 id: Number(id),
+            },
+            select: {
+                id: true,
+                title: true,
+                content: true,
+                author: {
+                    select: {
+                        name: true
+                    }
+                }
             }
         })
 
         return c.json({
-            id: post,
+            post,
         })
     } catch(e) {
         c.status(411);
